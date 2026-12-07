@@ -3,6 +3,9 @@
 //! A tap starts the app. The list and the icons come from the system through JNI (`apps.rs`).
 
 mod apps;
+mod link;
+mod music;
+mod web;
 
 use apps::{App, Jvm, Msg};
 use chebrium::canvas::Canvas;

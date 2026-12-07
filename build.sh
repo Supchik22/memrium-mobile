@@ -2,7 +2,7 @@
 # Build the Memrium APK without Gradle: cargo builds the native library, aapt2 makes the package from the manifest and
 # the theme, zipalign and apksigner finish it. `--install` puts it on the phone over adb and starts it.
 #
-#   nix-shell shell.nix --run './build.sh --install'
+#   nix-shell android/shell.nix --run 'android/build.sh --install'
 #
 # The rustup toolchain needs the Android standard library once: `rustup target add aarch64-linux-android`.
 set -euo pipefail
@@ -32,7 +32,12 @@ while read -r pkg name; do
 done < icons.map
 "$BUILD_TOOLS/aapt2" compile --dir res -o "$out/res.zip"
 "$BUILD_TOOLS/aapt2" link -o "$out/base.apk" -I "$ANDROID_JAR" --manifest AndroidManifest.xml -A "$out/assets" "$out/res.zip"
-(cd "$out/apk" && zip -qr "$out/base.apk" lib)
+# the little Java there is (the Link service and its screen) becomes classes.dex
+mkdir -p "$out/classes"
+javac -nowarn -source 11 -target 11 -classpath "$ANDROID_JAR" -d "$out/classes" $(find java -name '*.java')
+java -cp "$BUILD_TOOLS/lib/d8.jar" com.android.tools.r8.D8 --release --min-api $api --lib "$ANDROID_JAR" \
+    --output "$out/apk" $(find "$out/classes" -name '*.class')
+(cd "$out/apk" && zip -qr "$out/base.apk" lib classes.dex)
 "$BUILD_TOOLS/zipalign" -p -f 4 "$out/base.apk" "$out/aligned.apk"
 
 # a debug key of this checkout, made once

@@ -1,6 +1,6 @@
 # The Android build environment: the SDK pieces an APK needs (platform 34, build-tools, the NDK's clang as the linker),
 # a JDK for apksigner/keytool, adb, and rustup for a Rust with the aarch64-linux-android standard library.
-# Use it as `nix-shell shell.nix --run '...'` (a plain shell.nix: nothing of the project is copied to the store).
+# Use it as `nix-shell android/shell.nix --run '...'` (a plain shell.nix: nothing of the project is copied to the store).
 { pkgs ? import <nixpkgs> { config = { android_sdk.accept_license = true; allowUnfree = true; }; } }:
 let
   ndkVersion = "27.3.13750724";

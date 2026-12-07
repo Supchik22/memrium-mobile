@@ -12,4 +12,6 @@
         <item name="android:enforceStatusBarContrast">false</item>
         <item name="android:windowBackground">@android:color/black</item>
     </style>
+    <!-- the browser: ordinary Android views, light or dark with the system (values-night) -->
+    <style name="MemriumWeb" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar" />
 </resources>

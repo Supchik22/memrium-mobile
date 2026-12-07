@@ -100,7 +100,8 @@ pub fn load(jvm: Jvm, px: i32, themed: HashMap<String, Vec<u8>>, tx: Sender<Msg>
                 Ok((label, pkg, name))
             });
             match row {
-                Ok((label, pkg, name)) if pkg != own => found.push((label, pkg, name, i)),
+                // of our own screens only the browser is an app among the others
+                Ok((label, pkg, name)) if pkg != own || name.ends_with(".BrowserActivity") => found.push((label, pkg, name, i)),
                 Ok(_) => {}
                 Err(e) => {
                     log::warn!("memrium: app {i}: {e}");

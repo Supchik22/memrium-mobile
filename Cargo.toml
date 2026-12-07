@@ -2,7 +2,7 @@
 name = "memrium-mobile"
 version = "0.1.0"
 edition = "2021"
-description = "Memrium on the phone: a home screen launcher for Android drawn with chebrium."
+description = "Memrium on the phone: a chebrium program in a NativeActivity (the first step of the launcher)."
 license = "MIT"
 repository = "https://github.com/Supchik22/memrium-mobile"
 
@@ -18,6 +18,13 @@ chebrium = { git = "https://github.com/Supchik22/chebrium", default-features = f
 libc = "0.2"
 jni = "0.21"
 log = "0.4"
+# Memrium Link: this phone's files for the paired computer (see ../LINK.md)
+link-core = { git = "https://github.com/Supchik22/memrium-link" }
+# Memrium Web on the phone: its store, the sync with the computer and the blocker (see ../web/WEB.md)
+memrium-web-core = { git = "https://github.com/Supchik22/memrium-web", features = ["shield"] }
+# the listening history (see ../MUSIC.md)
+music-core = { git = "https://github.com/Supchik22/memrium-music" }
+android_logger = "0.14"
 # the Memrium theme's icons packed into the APK
 png = "0.17"
 
