@@ -283,7 +283,7 @@ dependencies = [
 [[package]]
 name = "chebrium"
 version = "0.1.0"
-source = "git+https://github.com/Supchik22/chebrium#8df6878f3606c1ca4dc6d8821be4db6da7e2c25e"
+source = "git+https://github.com/Supchik22/chebrium#0de9ff66e3ee4bc535d286a8af256f429026f3b1"
 dependencies = [
  "android-activity",
  "android_logger",
@@ -960,7 +960,7 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 [[package]]
 name = "link-core"
 version = "0.1.0"
-source = "git+https://github.com/Supchik22/memrium-link#1f3964801af96342b32f36b31f9ee4d02b9b2844"
+source = "git+https://github.com/Supchik22/memrium-link#965eafba2b9ab7b6c13f18b7d3eb896fab5f3a90"
 dependencies = [
  "getrandom 0.3.4",
  "postcard",
@@ -1015,7 +1015,7 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 [[package]]
 name = "memrium-markdown"
 version = "0.1.0"
-source = "git+https://github.com/Supchik22/chebrium#8df6878f3606c1ca4dc6d8821be4db6da7e2c25e"
+source = "git+https://github.com/Supchik22/chebrium#0de9ff66e3ee4bc535d286a8af256f429026f3b1"
 
 [[package]]
 name = "memrium-mobile"
@@ -1035,7 +1035,7 @@ dependencies = [
 [[package]]
 name = "memrium-web-core"
 version = "0.1.0"
-source = "git+https://github.com/Supchik22/memrium-web#4b72a7cdedc394e751c8a6a96fdae4ae1f804bbc"
+source = "git+https://github.com/Supchik22/memrium-web#3ec0fa224ee03998d81100bbd0434d103725096f"
 dependencies = [
  "adblock",
  "serde",
@@ -1065,7 +1065,7 @@ dependencies = [
 [[package]]
 name = "music-core"
 version = "0.1.0"
-source = "git+https://github.com/Supchik22/memrium-music#160c368b9ef0aed227024b12ba4eb7cce30ed8e1"
+source = "git+https://github.com/Supchik22/memrium-music#926d3be70b2c175e5d84ba1723d93bf67c911ab7"
 dependencies = [
  "lofty",
  "serde",
